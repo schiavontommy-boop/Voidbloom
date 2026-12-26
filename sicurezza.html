@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sicurezza · VOIDBLOOM</title>
+<meta name="description" content="Misure di sicurezza di VOIDBLOOM: HTTPS, chiavi, password, rate limit, incidenti.">
+<meta name="theme-color" content="#06060b">
+<meta name="robots" content="index,follow">
+<link rel="alternate" hreflang="en" href="sicurezza-en.html">
+<link rel="alternate" hreflang="it" href="sicurezza.html">
+<style>
+:root{color-scheme:dark}body{margin:0;background:#04070a;color:#ece6d8;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:28px 18px 80px}
+main{max-width:720px;margin:0 auto}a{color:#46f0a4}h1{font-size:30px;margin:18px 0 4px}h2{font-size:19px;margin:30px 0 6px;color:#46f0a4}
+p,li{color:#cfc9bb}.back{font-size:14px;text-decoration:none}.dt{color:#8a9890;font-size:14px}
+.langswitch{font-size:14px;margin:8px 0 0}.langswitch a{margin-right:12px}
+.navleg{font-size:14px;margin:16px 0 0;line-height:1.8}.navleg a{margin-right:10px}
+</style></head><body><main>
+<a class="back" href="/">← VOIDBLOOM</a>
+<p class="langswitch"><a href="sicurezza.html" hreflang="it" lang="it">Italiano</a> · <a href="sicurezza-en.html" hreflang="en" lang="en">English</a></p>
+<p class="navleg"><a href="note-legali.html">Note legali</a> · <a href="termini.html">Termini</a> · <a href="privacy.html">Privacy</a> · <a href="scelte-privacy.html">Le tue scelte</a> · <a href="sub-responsabili.html">Sub-responsabili</a></p>
+<h1>Sicurezza</h1>
+<p class="dt">Ultimo aggiornamento: 26 dicembre 2026</p>
+
+<p>Misure tecniche e organizzative adottate per proteggere il servizio e i dati personali.</p>
+
+<h2>Trasporto e header</h2>
+<ul>
+<li>HTTPS obbligatorio con HSTS.</li>
+<li>Header di sicurezza: X-Content-Type-Options, X-Frame-Options (DENY), Referrer-Policy, Permissions-Policy, Cross-Origin-Opener-Policy, CSP (anche in modalità report-only dove indicato).</li>
+</ul>
+
+<h2>Chiavi e API</h2>
+<ul>
+<li>Chiavi segrete (Stripe, Gemini, Groq, Google client secret, GitHub client secret, Supabase service role, Resend, salt uid) restano <strong>solo sul server</strong> (variabili d’ambiente Vercel), mai nel codice del browser.</li>
+<li>Le chiamate AI partono dal server (<code>/api/ai</code>); il browser non possiede le chiavi dei provider.</li>
+<li>Controllo di origine sulle API sensibili (same-origin) per limitare abusi da altri siti.</li>
+<li>Rate limiting sulle richieste AI.</li>
+</ul>
+
+<h2>Password (accesso email)</h2>
+<p>La password dell’accesso email/password è verificata solo sul dispositivo (hash locale, es. PBKDF2). <strong>Non viene inviata né conservata sui nostri server</strong>. Non è recuperabile se dimenticata: per usare lo stesso piano su più dispositivi è consigliato Google o GitHub. Dopo tentativi falliti ripetuti l’accesso locale può essere temporaneamente bloccato.</p>
+
+<h2>Account OAuth</h2>
+<p>Google e GitHub: riceviamo solo i dati esposti dal provider (nome, email se disponibile). L’identificativo interno è un HMAC non reversibile con salt sul server.</p>
+
+<h2>Database</h2>
+<p>Supabase con chiave service role solo lato server. Dove applicabile si usano regole di accesso (RLS). Non memorizziamo i testi generati in un archivio centrale permanente.</p>
+
+<h2>Incidenti</h2>
+<p>In caso di violazione di dati personali che presenti un rischio per gli interessati, notificheremo il Garante entro 72 ore ove richiesto dall’art. 33 GDPR e, se dovuto, gli interessati. È opportuno tenere un registro interno semplice degli incidenti.</p>
+
+<h2>Cosa puoi fare tu</h2>
+<ul>
+<li>Usa password uniche e un gestore di password; preferisci Google/GitHub per multi-dispositivo.</li>
+<li>Non inserire dati personali o riservati nei campi di input dell’AI.</li>
+<li>Segnala problemi di sicurezza a <a href="mailto:schiavontommy@gmail.com">schiavontommy@gmail.com</a>.</li>
+</ul>
+</main></body></html>
