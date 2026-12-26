@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informativa sulla privacy · VOIDBLOOM</title>
+<meta name="description" content="Come VOIDBLOOM tratta i tuoi dati: cosa raccoglie, perché, con chi lo condivide e quali diritti hai.">
+<meta name="theme-color" content="#06060b">
+<link rel="alternate" hreflang="en" href="privacy-en.html">
+<link rel="alternate" hreflang="it" href="privacy.html">
+<style>
+:root{color-scheme:dark}body{margin:0;background:#04070a;color:#ece6d8;font:17px/1.65 system-ui,-apple-system,Segoe UI,sans-serif;padding:28px 18px 80px}
+main{max-width:720px;margin:0 auto}a{color:#46f0a4}h1{font-size:30px;margin:18px 0 4px}h2{font-size:19px;margin:30px 0 6px;color:#46f0a4}
+p,li{color:#cfc9bb}.back{font-size:14px;text-decoration:none}.dt{color:#8a9890;font-size:14px}
+.langswitch{font-size:14px;margin:8px 0 0}.langswitch a{margin-right:12px}
+.addr{border:1px solid #23263a;border-radius:12px;padding:12px 16px;margin:12px 0;background:#0e0f18}
+</style></head><body><main>
+<a class="back" href="/">← VOIDBLOOM</a>
+<p class="langswitch"><a href="privacy.html" hreflang="it" lang="it">Italiano</a> · <a href="privacy-en.html" hreflang="en" lang="en">English</a></p>
+<h1>Informativa sulla privacy</h1>
+<p class="dt">Ultimo aggiornamento: 26 dicembre 2026</p>
+
+<h2>Chi è il titolare</h2>
+<p>Il titolare del trattamento è <strong>Tommaso Schiavon</strong>.</p>
+<div class="addr">
+<p style="margin:0"><strong>Tommaso Schiavon</strong><br>
+Indirizzo: <em>[inserisci via, numero civico, CAP, città, Paese]</em><br>
+Email: <a href="mailto:schiavontommy@gmail.com">schiavontommy@gmail.com</a><br>
+<span style="font-size:14px;color:#8a9890">Se operi come attività: aggiungi qui P.IVA o codice fiscale.</span></p>
+</div>
+<p>Per qualsiasi richiesta sulla privacy o sul servizio puoi scrivere all’indirizzo email sopra.</p>
+
+<h2>Quali dati tratta VOIDBLOOM</h2>
+<ul>
+<li><b>Account (email e password).</b> Se ti registri con email e password, email e nome vengono inviati al nostro server e salvati nella tabella utenti su <strong>Supabase</strong> (database gestito da noi). La password resta solo sul tuo dispositivo, in forma cifrata (hash): non viene mai inviata ai nostri server. L’accesso con email/password è quindi locale al dispositivo per la verifica della password, ma l’anagrafica (email, nome, identificativo) è memorizzata su Supabase.</li>
+<li><b>Account (Google e GitHub).</b> Se accedi con Google o GitHub riceviamo nome e, se disponibile, email dal provider. Generiamo un identificativo non reversibile (HMAC) e salviamo email, nome, uid e fonte di accesso su <strong>Supabase</strong>. Non riceviamo né conserviamo la password del provider.</li>
+<li><b>Abbonamenti.</b> Se sottoscrivi un piano a pagamento, Stripe gestisce il pagamento. Sul nostro database (Supabase) possiamo salvare lo stato dell’abbonamento collegato al tuo identificativo (piano, periodo, id Stripe, date). Non vediamo né conserviamo i dati della carta.</li>
+<li><b>Testi che scrivi (input per l’AI).</b> Per generare le risposte, il testo che inserisci viene inviato dal nostro server a un servizio di intelligenza artificiale di terzi: in prima battuta <strong>Google Gemini</strong>, con <strong>Groq</strong> come riserva. Quei fornitori elaborano il testo per produrre la risposta. <strong>Non inserire dati personali, sanitari, finanziari o riservati</strong> nei campi di input.</li>
+<li><b>Profilo, cronologia e preferenze.</b> Piano mostrato nell’app, risultati salvati, progetti e preferenze di lingua restano principalmente nell’archiviazione locale del browser. Non costituiscono un archivio centralizzato dei tuoi testi generati.</li>
+<li><b>Statistiche.</b> Usiamo Vercel Web Analytics (e, se abilitati, eventi personalizzati), senza cookie di profilazione: contano visite ed eventi generici (es. registrazione, apertura pagamento), non i tuoi testi né l’email in chiaro negli eventi.</li>
+<li><b>Font e risorse di terze parti.</b> Il sito può caricare font da Google Fonts: Google può ricevere il tuo indirizzo IP.</li>
+<li><b>Feedback (opzionale).</b> Se hai acconsentito a ricevere messaggi di feedback, possiamo inviarti email tramite Resend usando l’indirizzo salvato su Supabase.</li>
+</ul>
+
+<h2>Perché li trattiamo</h2>
+<p>Per fornirti il servizio che chiedi (esecuzione del contratto o misure precontrattuali), gestire account, pagamenti e disdette, garantire la sicurezza del sito, adempiere a obblighi di legge e, in forma aggregata, migliorare il servizio (legittimo interesse). I testi inviati all’AI sono trattati solo per generare la risposta richiesta.</p>
+
+<h2>Con chi li condividiamo</h2>
+<p>I dati sono trattati con i seguenti fornitori, nei limiti di quanto necessario al servizio:</p>
+<ul>
+<li><b>Vercel</b> — hosting e funzioni serverless (UE / USA a seconda della regione del progetto).</li>
+<li><b>Supabase</b> — database utenti e abbonamenti (email, nome, uid, stato piano).</li>
+<li><b>Stripe</b> — pagamenti e portale abbonamenti.</li>
+<li><b>Google</b> — accesso OAuth (Google Identity) e, se usi Gemini, elaborazione dei testi inviati all’AI; font (Google Fonts).</li>
+<li><b>GitHub</b> — accesso OAuth, se lo usi.</li>
+<li><b>Groq</b> — riserva per la generazione AI quando Gemini non è disponibile.</li>
+<li><b>Resend</b> — invio email di feedback, se configurato.</li>
+</ul>
+<p>Non vendiamo i tuoi dati. Alcuni fornitori possono trattare dati fuori dallo Spazio economico europeo. Verifichiamo che siano in vigore le garanzie previste dalla normativa (ad es. Data Privacy Framework UE-USA, clausole contrattuali standard / SCC, o altre misure equivalenti) e i relativi Data Processing Agreement (DPA) ove applicabili.</p>
+
+<h2>Piani gratuiti delle API di intelligenza artificiale</h2>
+<p>Se il servizio usa il piano gratuito di Google Gemini e/o di Groq, i fornitori possono utilizzare i contenuti inviati per migliorare i propri prodotti, secondo le loro condizioni. Per questo motivo ti chiediamo di <strong>non inserire dati personali o riservati</strong> negli input. Se in futuro useremo solo piani a pagamento che escludono l’addestramento sui tuoi contenuti, aggiorneremo questa informativa.</p>
+
+<h2>Per quanto tempo</h2>
+<ul>
+<li>Dati nel browser: finché non li cancelli (dati del sito / cache).</li>
+<li>Account su Supabase: finché l’account è attivo o finché non ne chiedi la cancellazione; poi nei tempi di legge o di conservazione tecnica minima.</li>
+<li>Dati di pagamento: presso Stripe secondo i suoi obblighi di legge e fiscali.</li>
+<li>Log tecnici e di sicurezza: per il tempo strettamente necessario.</li>
+</ul>
+
+<h2>I tuoi diritti</h2>
+<p>Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opporti al trattamento scrivendo a <a href="mailto:schiavontommy@gmail.com">schiavontommy@gmail.com</a>. Puoi anche proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>).</p>
+
+<h2>Minori</h2>
+<p>Il servizio, e in particolare i piani a pagamento, è destinato a persone maggiorenni (18 anni o più). Non raccogliamo consapevolmente dati di minori.</p>
+
+<h2>Modifiche</h2>
+<p>Possiamo aggiornare questa informativa. La data in alto indica l’ultima revisione. Le modifiche sostanziali saranno segnalate sul sito.</p>
+</main></body></html>
