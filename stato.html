@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stato del servizio · VOIDBLOOM</title>
+<meta name="description" content="Stato del servizio VOIDBLOOM: controlli in diretta dal browser su sito, API, motore AI e contatore, più i link alle pagine ufficiali di Vercel, Google, Groq, Stripe e Supabase.">
+<meta name="theme-color" content="#06060b">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VOIDBLOOM">
+<meta property="og:title" content="Stato del servizio · VOIDBLOOM">
+<meta property="og:description" content="Controlli in diretta dal tuo browser e link agli stati ufficiali dei fornitori. Nessun uptime inventato.">
+<meta property="og:locale" content="it_IT">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#04070a;color:#ece6d8;font:17px/1.7 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px 18px 64px}
+a{color:#46f0a4;text-underline-offset:3px}
+main{max-width:720px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:28px;font-size:14px}
+.brand{font-weight:700;letter-spacing:.14em;color:#ece6d8;text-decoration:none}
+.top nav a{margin-left:14px;text-decoration:none;color:#cfc9bb}
+.top nav a:hover{color:#46f0a4}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.18;letter-spacing:-.02em;margin:10px 0 12px}
+h2{font-size:22px;line-height:1.3;margin:38px 0 8px;color:#46f0a4}
+p,li{color:#cfc9bb}
+ul{padding-left:22px}
+li{margin:6px 0}
+.lead{font-size:19px;color:#ece6d8}
+.dt,.meta,.navleg{color:#8a9890;font-size:14px}
+.crumbs{font-size:14px;color:#8a9890;margin:0 0 18px}
+.crumbs a{color:#8a9890}
+.panel{border:1px solid #23263a;border-radius:16px;padding:6px 20px 14px;background:#0e0f18;margin:22px 0}
+.check{display:flex;justify-content:space-between;gap:10px 16px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #1b1e2c;padding:14px 0}
+.check:last-of-type{border-bottom:0}
+.check>div{flex:1 1 300px;min-width:0}
+.check b{font-weight:600;color:#ece6d8}
+.check small{display:block;color:#8a9890;font-size:13px;max-width:520px;line-height:1.5}
+.pill{font-size:13px;line-height:1.5;border-radius:999px;padding:3px 11px;border:1px solid #23263a;color:#cfc9bb;max-width:100%}
+.pill.ok{color:#04110b;background:#3dffa0;border-color:#3dffa0;font-weight:600}
+.pill.bad{color:#ffd9d9;background:rgba(255,90,90,.14);border-color:rgba(255,90,90,.45)}
+.pill.wait{color:#ffc56e;background:rgba(255,197,110,.08);border-color:rgba(255,197,110,.35)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:12px}
+.bar span{font-size:13px;color:#8a9890}
+.btn{font:inherit;font-size:14px;padding:8px 15px;border-radius:999px;border:1px solid #23263a;background:#04070a;color:#ece6d8;cursor:pointer}
+.btn:hover{border-color:#3dffa0;color:#3dffa0}
+.btn:disabled{opacity:.55;cursor:default}
+.box{border:1px solid #23263a;border-radius:14px;padding:16px 18px;margin:24px 0;background:#0e0f18}
+.box p{margin:0}
+.box p+p{margin-top:8px}
+code{background:#0e0f18;border:1px solid #23263a;border-radius:6px;padding:1px 5px;font-size:.9em}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid #1b1e2c;font-size:14px}
+footer p{margin:6px 0;color:#8a9890}
+footer a{color:#cfc9bb}
+strong{color:#ece6d8}
+</style></head><body><main>
+<header class="top">
+  <a class="brand" href="/">VOIDBLOOM</a>
+  <nav aria-label="Navigazione"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/novita.html">Novità</a><a href="/stato.html">Stato</a></nav>
+</header>
+
+<p class="crumbs"><a href="/">Home</a> › Stato del servizio</p>
+<h1>Stato del servizio</h1>
+<p class="lead">Controlli in diretta dal tuo browser, più i link alle pagine ufficiali dei fornitori. Nessuna percentuale di uptime inventata e nessuno storico di incidenti che non possiamo dimostrare.</p>
+
+<div class="panel" aria-live="polite">
+  <div class="check">
+    <div><b>Sito web</b><small>Questa pagina è aperta nel tuo browser: il sito risponde.</small></div>
+    <span class="pill wait" id="stSite">Verifico…</span>
+  </div>
+  <div class="check">
+    <div><b>Configurazione pubblica</b><small>Chiamata a <code>/api/config</code>: verifica se le funzioni del server rispondono.</small></div>
+    <span class="pill wait" id="stCfg">Verifico…</span>
+  </div>
+  <div class="check">
+    <div><b>Motore AI</b><small>Chiamata a <code>/api/ai</code>: dice solo quali provider sono configurati, senza mostrare chiavi.</small></div>
+    <span class="pill wait" id="stAi">Verifico…</span>
+  </div>
+  <div class="check">
+    <div><b>Contatore delle trasmutazioni</b><small>Chiamata a <code>/api/stats</code>: numero aggregato, nessun dato personale.</small></div>
+    <span class="pill wait" id="stStats">Verifico…</span>
+  </div>
+  <div class="check">
+    <div><b>Database del contatore</b><small>Indicato da <code>/api/config</code> (Supabase configurato sì/no).</small></div>
+    <span class="pill wait" id="stDb">Verifico…</span>
+  </div>
+  <div class="bar">
+    <span id="stWhen">Controllo in corso…</span>
+    <button class="btn" id="recheck" type="button">Controlla di nuovo</button>
+  </div>
+</div>
+<noscript><p class="dt">I controlli in diretta richiedono JavaScript. Senza, puoi comunque usare i link alle pagine ufficiali qui sotto.</p></noscript>
+
+<h2>Come leggere questi controlli</h2>
+<p>Ogni riga dice solo se una funzione risponde <strong>adesso</strong>, <strong>dal tuo browser</strong>. Se leggi «non raggiungibile» può dipendere dalla tua rete, da un blocco o da una funzione non ancora distribuita su questo indirizzo. Non misuriamo percentuali di disponibilità né tempi di risposta storici: per sapere se un fornitore ha un disservizio in corso, la fonte affidabile è la sua pagina di stato ufficiale.</p>
+
+<h2>Pagine ufficiali dei fornitori</h2>
+<ul>
+  <li><a href="https://www.vercel-status.com/" target="_blank" rel="noopener noreferrer">Vercel Status</a> — hosting del sito e delle funzioni <code>/api/*</code>.</li>
+  <li><a href="https://status.cloud.google.com/" target="_blank" rel="noopener noreferrer">Google Cloud Status</a> — stato dei servizi Google, inclusa la Gemini API usata per generare i testi.</li>
+  <li><a href="https://groqstatus.com/" target="_blank" rel="noopener noreferrer">Groq Status</a> — fornitore di riserva per la generazione dei testi.</li>
+  <li><a href="https://status.stripe.com/" target="_blank" rel="noopener noreferrer">Stripe Status</a> — pagamenti e abbonamenti.</li>
+  <li><a href="https://status.supabase.com/" target="_blank" rel="noopener noreferrer">Supabase Status</a> — database di account, abbonamenti e contatore.</li>
+</ul>
+
+<h2>Problemi al motore AI?</h2>
+<p>La pagina <code>/api/ai</code> mostra quali provider sono configurati; <a href="/api/ai?test=1">/api/ai?test=1</a> esegue una prova reale e riporta un verdetto (senza mostrare chiavi segrete). Se l'AI non risponde, di solito manca una chiave sul server o il provider ha raggiunto un limite: il verdetto lo dice in chiaro.</p>
+
+<div class="box">
+  <p><strong>Hai notato un problema?</strong> Scrivici a <a href="mailto:schiavontommy@gmail.com">schiavontommy@gmail.com</a> indicando cosa stavi facendo e l'ora approssimativa. Le modifiche già pubblicate sono elencate in <a href="/novita.html">Novità</a>.</p>
+</div>
+
+<footer>
+  <p><strong>VOIDBLOOM</strong> · Non migliora. Trasmuta.</p>
+  <p><a href="/">Home</a> · <a href="/blog/">Blog</a> · <a href="/novita.html">Novità</a> · <a href="/stato.html">Stato del servizio</a> · <a href="/termini.html">Termini</a> · <a href="/privacy.html">Privacy</a> · <a href="/sicurezza.html">Sicurezza</a> · <a href="/sub-responsabili.html">Sub-responsabili</a></p>
+  <p>© 2026 VOIDBLOOM</p>
+</footer>
+</main>
+<script>
+(function(){
+  function $(id){return document.getElementById(id)}
+  function set(id,text,cls){var e=$(id);if(!e)return;e.textContent=text;e.className='pill'+(cls?' '+cls:'');}
+  function when(){var e=$('stWhen');if(!e)return;try{e.textContent='Ultimo controllo: '+new Date().toLocaleTimeString('it-IT');}catch(x){e.textContent='Ultimo controllo: adesso';}}
+  function j(url){return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();});}
+  function fmt(n){try{return Number(n).toLocaleString('it-IT')}catch(x){return String(n)}}
+  function run(){
+    var b=$('recheck');if(b)b.disabled=true;
+    set('stSite','Raggiungibile','ok');
+    when();
+    set('stCfg','Verifico…','wait');set('stAi','Verifico…','wait');set('stStats','Verifico…','wait');set('stDb','Verifico…','wait');
+    return j('/api/config').then(function(c){
+      c=c||{};
+      set('stCfg','Raggiungibile','ok');
+      if(c.supabase===true)set('stDb','Configurato (Supabase)','ok');
+      else if(c.supabase===false)set('stDb','Non configurato: il contatore resta nascosto','wait');
+      else set('stDb','Non indicato dalla configurazione','wait');
+      return c;
+    },function(){
+      set('stCfg','Non raggiungibile da qui','bad');
+      set('stDb','Non verificabile','wait');
+      return null;
+    }).then(function(c){
+      var ai=j('/api/ai').then(function(a){
+        if(a&&a.chiave==='presente')set('stAi','Configurato'+(a.provider&&a.provider!=='nessuno'?' · '+a.provider:''),'ok');
+        else set('stAi','Chiave AI mancante sul server','bad');
+      },function(){
+        if(c&&c.ai===true)set('stAi','Configurato (dettaglio /api/ai non raggiungibile)','wait');
+        else set('stAi','Non raggiungibile da qui','bad');
+      });
+      var st=j('/api/stats').then(function(s){
+        if(s&&s.ok===true&&typeof s.n==='number')set('stStats','Attivo · '+fmt(s.n)+' trasmutazioni registrate','ok');
+        else set('stStats','Non configurato o non disponibile','wait');
+      },function(){
+        set('stStats','Non raggiungibile da qui','bad');
+      });
+      return Promise.all([ai,st]);
+    }).then(function(){
+      var b=$('recheck');if(b)b.disabled=false;
+    },function(){
+      var b=$('recheck');if(b)b.disabled=false;
+    });
+  }
+  var b=$('recheck');
+  if(b)b.addEventListener('click',run);
+  run();
+})();
+</script>
+</body></html>
