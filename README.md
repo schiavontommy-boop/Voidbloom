@@ -1,3 +1,5 @@
+<img width="1672" height="941" alt="Fioritura del vuoto con farfalle verdi" src="https://github.com/user-attachments/assets/0ea377b3-ec84-48ef-b7f9-4f9d9ca1a7d0" />
+
 # VOIDBLOOM — pacchetto del sito
 
 Sito statico (`index.html`) + funzioni serverless nella cartella `api/` (senza dipendenze, Node 18+).
